@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Happy Rose Day Shrestha ❤️</title>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    }
+
+    body {
+      height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      background: linear-gradient(135deg, #ff758c, #ff7eb3);
+      overflow: hidden;
+      color: white;
+      text-align: center;
+    }
+
+    .container {
+      background: rgba(255, 255, 255, 0.1);
+      padding: 40px;
+      border-radius: 25px;
+      backdrop-filter: blur(10px);
+      box-shadow: 0 20px 40px rgba(0,0,0,0.2);
+      max-width: 520px;
+      animation: fadeIn 2s ease forwards;
+    }
+
+    h1 {
+      font-size: 2.4rem;
+      margin-bottom: 15px;
+    }
+
+    p {
+      font-size: 1.15rem;
+      line-height: 1.6;
+      margin-bottom: 20px;
+    }
+
+    .btn {
+      padding: 12px 25px;
+      border: none;
+      border-radius: 30px;
+      background: white;
+      color: #ff4d6d;
+      font-size: 1rem;
+      cursor: pointer;
+      transition: 0.3s ease;
+    }
+
+    .btn:hover {
+      transform: scale(1.1);
+      background: #ffe6eb;
+    }
+
+    .rose {
+      position: absolute;
+      font-size: 24px;
+      animation: floatUp 6s linear infinite;
+      opacity: 0.8;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(20px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    @keyframes floatUp {
+      0% { transform: translateY(100vh) rotate(0deg); }
+      100% { transform: translateY(-10vh) rotate(360deg); }
+    }
+
+    .hidden-message {
+      margin-top: 20px;
+      font-size: 1.3rem;
+      display: none;
+      animation: fadeIn 1s ease forwards;
+    }
+
+    .heart {
+      font-size: 22px;
+      animation: pulse 1.5s infinite;
+    }
+
+    @keyframes pulse {
+      0% { transform: scale(1); }
+      50% { transform: scale(1.2); }
+      100% { transform: scale(1); }
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <h1>🌹 Happy Rose Day, Shrestha 🌹</h1>
+    <p>
+      Dear Shrestha, from the moment you came into my life, everything became
+      brighter, softer, and more beautiful. Just like a rose, you fill my world
+      with love, fragrance, happiness, and endless smiles.
+    </p>
+
+    <button class="btn" onclick="showMessage()">Click for a Surprise 💖</button>
+
+    <div class="hidden-message" id="loveMessage">
+      Shrestha, I love you more than words can ever express <span class="heart">❤️</span><br />
+      Thank you for being my happiness, my peace, and my forever. 🌹
+    </div>
+  </div>
+
+  <script>
+    function showMessage() {
+      document.getElementById('loveMessage').style.display = 'block';
+    }
+
+    function createRose() {
+      const rose = document.createElement('div');
+      rose.classList.add('rose');
+      rose.innerText = '🌹';
+      rose.style.left = Math.random() * 100 + 'vw';
+      rose.style.animationDuration = (Math.random() * 3 + 4) + 's';
+      document.body.appendChild(rose);
+
+      setTimeout(() => {
+        rose.remove();
+      }, 7000);
+    }
+
+    setInterval(createRose, 400);
+  </script>
+</body>
+</html>
